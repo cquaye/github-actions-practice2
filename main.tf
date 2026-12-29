@@ -7,11 +7,11 @@ terraform {
       version = "~> 6.0"
     }
   }
-
+  # edit the "bucket -" and "region-" to appropriate values
   backend "s3" {
-    bucket       = "terraform-state-aaronmcd"
+    bucket       = "testing-gitops-01"
     key          = "actions/state"
-    region       = "us-east-2"
+    region       = "us-west-2"
     use_lockfile = true
     encrypt      = true
   }
@@ -19,7 +19,7 @@ terraform {
 
 # Configure the AWS Provider
 provider "aws" {
-  region = "us-east-1"
+  region = "us-west-2"
 }
 
 # Create a VPC

@@ -1,0 +1,29 @@
+name: Example Workflow          # Display name in the GitHub Actions tab
+
+on:                             # Events that trigger this workflow
+  push:
+    branches: [main]
+  workflow_dispatch:            # Enables the manual "Run workflow" button
+
+permissions:                    # Principle of least privilege for the GitHub token
+  contents: read
+
+jobs:
+  plan:                         # Job ID
+    name: Terraform Plan        # Human-readable job name
+    runs-on: ubuntu-24.04       # Virtual machine OS for the runner
+
+    steps:
+      - name: Checkout          # Uses a pre-built community/official Action
+        uses: actions/checkout@v4
+
+      - name: Run a Command     # Runs a shell command directly on the runner
+        run: echo "Hello from GitHub Actions"
+
+  apply:
+    name: Terraform Apply
+    runs-on: ubuntu-24.04
+    needs: plan                 # Waits for the "plan" job to succeed first
+    steps:
+      - name: Apply
+        run: echo "Applying..."
